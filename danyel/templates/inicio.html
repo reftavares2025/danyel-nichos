@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block titulo %}Contatos · Danyel{% endblock %}{% block corpo %}
+<h1>{{ P.negocio }}</h1><p class="m">Contatos feitos hoje: {{ hoje }} de {{ C.LIMITE_DIA }}. Sem movimento por {{ C.DIAS_GUARDA }} dias, o contato é apagado sozinho.</p>
+<nav class="row" style="margin-bottom:14px" aria-label="Etapas"><a class="btn {{ 'p' if not etapa }}" href="{{ url_for('inicio') }}">Todos</a>{% for k, n in ETAPAS.items() %}<a class="btn {{ 'p' if etapa == k }}" href="?etapa={{ k }}">{{ n }} ({{ cont.get(k, 0) }})</a>{% endfor %}</nav>
+{% for l in leads %}<article class="card row"><span class="nota {{ 'hi' if (l.nota or 0) >= 50 }}">{{ l.nota if l.nota is not none else '…' }}</span><div style="flex:1;min-width:200px"><a href="{{ url_for('lead', lid=l.id) }}"><b>{{ l.autor or 'Sem nome' }}</b></a> <span class="pill">{{ l.rede }}</span> <span class="pill">{{ ETAPAS[l.etapa] }}</span><br><span class="m">{{ l.texto[:140] }}</span></div></article>
+{% else %}<div class="card"><p>Nenhum contato aqui ainda.</p>{% if P.situacao == 'livre' %}<a class="btn p" href="{{ url_for('cacar') }}">Buscar hoje</a>{% else %}<a class="btn p" href="{{ url_for('capturar') }}">Adicionar quem me procurou</a>{% endif %}</div>{% endfor %}
+{% if leads %}<a class="btn" href="{{ url_for('exportar') }}">Baixar planilha</a>{% endif %}{% endblock %}

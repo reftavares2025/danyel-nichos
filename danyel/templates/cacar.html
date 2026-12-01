@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block titulo %}Buscar hoje · Danyel{% endblock %}{% block corpo %}
+<h1>Buscas de hoje</h1>
+{% if itens %}<div class="card"><h2>Como usar</h2><p>1. Arraste este botão para a barra de favoritos: <a class="btn" href="{{ botao }}" onclick="alert('Arraste para a barra de favoritos.');return false">Enviar ao Danyel</a></p><p>2. Abra uma busca abaixo com a sua conta.</p><p>3. Selecione o texto de quem está <b>procurando</b> e clique no botão.</p></div>
+{% for i in itens %}<div class="card row"><span class="pill">{{ i.rede }}</span><div style="flex:1;min-width:200px"><b>{{ i.rotulo }}</b>{% if i.dica %}<br><span class="m">{{ i.dica }}</span>{% endif %}</div><a class="btn" href="{{ i.url }}" target="_blank" rel="noopener noreferrer">Abrir</a></div>{% endfor %}
+{% else %}<div class="card"><p>{{ 'Neste ramo não há busca de desconhecidos. Adicione quem procurou você.' if P.situacao != 'livre' else 'Escreva as frases de busca em Meu negócio.' }}</p><a class="btn p" href="{{ url_for('capturar') }}">Adicionar contato</a></div>{% endif %}{% endblock %}

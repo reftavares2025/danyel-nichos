@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block titulo %}Privacidade · Danyel{% endblock %}{% block corpo %}
+<h1>Regras de uso e privacidade</h1><div class="card">
+<p><b>Quem é responsável.</b> Quem usa o Danyel decide quem contatar e responde por isso (controlador, na LGPD). Os contatos ficam só neste computador; a RC Systens não recebe nada.</p>
+<p><b>O que fazer.</b> Use só posts públicos de quem está procurando o que você vende. Leia as regras de cada rede e grupo. Diga quem você é. Responda com educação e pare se a pessoa não quiser.</p>
+<p><b>O que o Danyel impede.</b> Mais de {{ C.LIMITE_DIA }} contatos registrados por dia, mais de um retorno, contato com quem pediu para sair e captura de textos com sinais de dado sensível ou de menor de idade. O filtro não pega tudo: confira você também.</p>
+<p><b>O que ele não faz.</b> Não entra nas redes, não copia perfis, não comenta e não envia mensagem sozinho.</p>
+<p><b>Discriminação não.</b> Nunca escolha ou exclua pessoas por raça, religião, gênero, orientação sexual, deficiência ou idade.</p>
+<p><b>Prazo.</b> Contato parado por {{ C.DIAS_GUARDA }} dias é apagado quando o programa abre. Clientes fechados ficam até você apagar.</p>
+<p><b>Pedidos.</b> Na página do contato dá para baixar ou apagar os dados. Quem pede para sair vira apenas um código que impede nova captura.</p>
+<p><b>IA.</b> Opcional. O texto vai à Anthropic pela sua conta, sem telefone, e-mail e o nome informado; outros detalhes do texto podem ir junto.</p>
+<p class="m">Este texto orienta o uso e não substitui um advogado.</p></div>{% endblock %}

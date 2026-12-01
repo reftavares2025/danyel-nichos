@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noai, noimageai"><title>{% block titulo %}Danyel{% endblock %}</title>
+<style>
+:root{--f:#f6f7f9;--c:#fff;--t:#17202e;--m:#566274;--l:#d9dee6;--p:#0b6b5d;--sp:#fff;--a:#fff3d6;--at:#6b4700;--e:#a52a1f}
+@media(prefers-color-scheme:dark){:root{--f:#10151d;--c:#18202b;--t:#e8edf4;--m:#a3afbf;--l:#2c3746;--p:#3fb8a4;--sp:#06201b;--a:#3a2d10;--at:#f2d692;--e:#ff8f82}}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+header{background:var(--c);border-bottom:1px solid var(--l)}header>div,main{max-width:980px;margin:auto;padding:14px 18px}
+header>div{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}header b{font-size:20px;margin-right:auto}header small{font-weight:400;color:var(--m);font-size:13px}
+a{color:var(--p)}h1{font-size:26px;line-height:1.2;margin:14px 0}h2{font-size:18px;margin:0 0 8px}
+.card{background:var(--c);border:1px solid var(--l);border-radius:10px;padding:16px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.m{color:var(--m)}.av{background:var(--a);color:var(--at);border-radius:8px;padding:10px 14px;margin-bottom:14px}
+label{display:block;font-weight:600;margin:12px 0 4px}label small{font-weight:400;color:var(--m)}label.ck{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+input:not([type=checkbox]),select,textarea{width:100%;font:inherit;color:inherit;background:var(--f);border:1px solid var(--l);border-radius:8px;padding:10px}
+input[type=checkbox]{width:20px;height:20px;flex:none;margin-top:2px}textarea{min-height:90px}
+button,.btn{font:inherit;font-weight:600;min-height:44px;padding:9px 15px;border-radius:8px;border:1px solid var(--l);background:var(--c);color:var(--t);cursor:pointer;text-decoration:none;display:inline-block}
+.p{background:var(--p);color:var(--sp);border-color:var(--p)}.perigo{color:var(--e)}:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.pill{border:1px solid var(--l);border-radius:99px;padding:2px 10px;font-size:13px}.nota{font-weight:700;min-width:44px;text-align:center;border-radius:8px;padding:6px;border:2px solid var(--l)}.nota.hi{border-color:var(--p);color:var(--p)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:0}
+</style></head><body>
+<header><div><b>Danyel <small>por RC Systens</small></b>{% if P.aceite_em %}<a href="{{ url_for('inicio') }}">Contatos</a><a href="{{ url_for('cacar') }}">Buscar hoje</a><a href="{{ url_for('capturar') }}">Adicionar</a><a href="{{ url_for('configurar') }}">Meu negócio</a>{% endif %}<a href="{{ url_for('privacidade') }}">Privacidade</a></div></header>
+<main>{% for m in get_flashed_messages() %}<p class="av" role="status">{{ m }}</p>{% endfor %}
+{% if P.situacao == 'restrito' %}<p class="av">Seu ramo tem regras próprias de publicidade. Aqui o Danyel só organiza quem <b>procurou você</b>; não sugere abordar desconhecidos.</p>{% endif %}
+{% block corpo %}{% endblock %}</main></body></html>
